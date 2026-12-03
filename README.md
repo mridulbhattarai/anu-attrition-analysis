@@ -21,11 +21,12 @@ The choice of focusing on first-year attrition for this analysis stemmed from th
 ## Data
 
 - **Source:** Department of Education, [Higher Education Statistics, Section 15 (2025 release)](https://www.education.gov.au/higher-education-statistics/resources/2025-section-15-attrition-success-and-retention).
+
 - **Usage:** Table 15.3, provider attrition data for all commencing bachelor's students, 2015–2024. 
 
 - **Reasoning for 15.3 being the main measure:** 
 
-Table 15.3 (provider attrition, all students) is used as the main measure because it is the most accurate reflection of ANU's own perspective. A student who transfers to another university is still a student ANU has lost, and international students make up a substantial share of ANU's intake and revenue. Transfers may also indicate dissatisfaction with ANU relative to alternatives. Conversely, sector data only addresses domestic students.
+Table 15.3 (provider attrition, all students) is used as the main measure because it is the most direct reflection of ANU's own perspective. A student who transfers to another university is still a student ANU has lost, and international students make up a substantial share of ANU's intake and revenue. Transfers may also indicate dissatisfaction with ANU relative to alternatives. Conversely, sector data only addresses domestic students.
 
 Limitations: student mix (especially the international share) varies widely between universities, and COVID disrupted international enrolments in 2020–22.
 

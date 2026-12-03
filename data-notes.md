@@ -17,3 +17,15 @@
 ## Relevance to ANU
 
 Since a large portion of students studying at ANU are international students, who also make up an exceptionally significant contribution to the university's revenue, analysis of provider data including all students was favoured over sector data. An added benefit was a clearer analysis of students leaving ANU specifically rather than higher education, which is still valuable as students transferring to other universities is still a reduction in revenue for ANU and a possible indicator of dissatisfaction with ANU in contrast to other alternatives.
+
+
+## Footnotes (for reference, from raw data)
+
+(1.02) Previously University of Ballarat.
+(1.03) Data for the Australian Defence Force Academy are included under The University of New South Wales.
+(1.04) As a result of a collaborative partnership between Batchelor Institute of Indigenous Tertiary Education and Charles Darwin University which established The Australian Centre for Indigenous Knowledge and Education (ACIKE), the delivery of most undergraduate programs is at Charles Darwin University from 2012.
+(1.05) From 2008 data for the Australian Maritime College are reported as a part of the University of Tasmania.
+(1.06) Torrens University Australia became a Table B provider in 2015.
+(1.08) Avondale University became a Table B provider in 2023. Prior to this, Avondale was counted in the NUHEI data.
+(1.09) A cyber-security incident involving the University of Notre Dame may affect the quality of their data for 2024. Trends for the University of Notre Dame should be interpreted with care. No other years are impacted.
+(7.02) Attrition data is one year in arrears because it measures the proportion of students leaving the higher education system after their first year. More information can be found at [https://www.tcsisupport.gov.au/node/7770](https://www.tcsisupport.gov.au/node/7770)
