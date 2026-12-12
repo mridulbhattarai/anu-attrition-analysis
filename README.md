@@ -1,6 +1,6 @@
 # First-year attrition: How ANU compares against Australian universities
 
-An independent analysis of first-year attrition at Australian universities using public Department of Education data, built in Excel. Motivated by the institutional analysis published by ANU Planning, Data and Analytics on the [ANU Data Hub](https://anu365.sharepoint.com/sites/DataHub) (ANU login required).
+An independent analysis of first-year attrition at Australian universities using public Department of Education data, built in Excel, with a Python check of the regression (pandas, NumPy, matplotlib). Motivated by the institutional analysis published by ANU Planning, Data and Analytics on the [ANU Data Hub](https://anu365.sharepoint.com/sites/DataHub) (ANU login required).
 
 ## Research question
 
@@ -50,3 +50,55 @@ See [data notes](data-notes.md) for the explanations of all nine metrics availab
 - The analysis was restricted to only include 2016–2024 attrition data, the years covered by both tables (again factoring in the one year in arrears).
 - In 'Factor', each university's attrition and success rates were averaged over 2016–2024 (`UNIQUE`, `XLOOKUP`, `AVERAGEIFS`), giving one point per university. This avoids counting each university nine times, which would overstate the strength of the relationship since a university's results in different years are not independent.
 - Avondale was excluded from the correlation and chart, as it has only two years of data. A scatter plot of average success rate vs average attrition (41 universities) was created with a linear trendline, and the relationship was measured with `CORREL` and `RSQ`.
+- As a check, the success-rate analysis was reproduced in Python (`analysis.ipynb`): both sheets were loaded with pandas, averaged per university with `groupby`, the regression line was fitted directly by solving the least-squares (normal) equations in NumPy, and the scatter plot was recreated with matplotlib. The results match Excel exactly.
+
+
+## Findings
+
+**Headline:** ANU's first-year attrition is roughly half the national rate and consistently among the lowest in Australia, but within the Group of Eight it sits around the middle.
+
+1. **ANU vs national:** ANU's attrition averaged 9.82% over 2015–2024, compared with a national total of 17.83%. The gap was stable across all ten years.
+
+2. **ANU vs Go8:** ANU was slightly below the Go8 average (unweighted) in 9 of 10 years, with 2017 the exception (10.90% vs 10.77%). Over the period, ANU averaged 9.82% against 10.39% for the Go8.
+
+3. **Rank:** ANU ranked between 4th and 7th lowest of 41–42 universities each year, but between 3rd and 5th of the 8 Go8 universities. Compared with the sector, ANU performs very well; compared with its closest peers, it is mid-pack. Go8 universities as a group averaged 10.39% attrition, against 21.33% for all other universities.
+
+4. **A shared trend:** ANU, the Go8 and the national total move closely together, dipping for the 2020 cohort, rising for the 2021–22 cohorts, and falling in 2024. This suggests sector-wide factors matter more than anything specific to ANU. One possible explanation (a hypothesis, not tested here) is the COVID period: students who started in 2020 had fewer alternatives to study, while the 2021–22 cohorts faced largely online first years followed by a strong job market.
+
+5. **Change over time:** between 2015 and 2024, attrition fell by 16.7% at ANU (1.70 percentage points), 15.5% nationally (2.86 points) and 19.2% for the Go8 average. The smaller fall in points for ANU reflects its lower starting level; in relative terms the improvement is similar. Much of the fall happens in 2024 alone, so it is too early to tell whether this is a lasting change.
+
+6. **Stability:** ANU's attrition varied about as much from year to year as a typical Go8 university's (standard deviation 0.99 vs an average of 1.18 points across the eight Go8 universities).
+
+7. **Across the sector:** the heatmap shows the highest attrition is concentrated among regional and online-heavy universities (e.g. CQUniversity, the University of New England, Southern Cross University), suggesting student mix such as part-time, online and mature-age study may be an important factor worth exploring.
+
+8. **Success rate (exploratory):** across 41 universities, average first-year success rate and attrition are strongly negatively correlated (r = −0.88, R² = 0.78; trendline y = 124.53 − 1.246x). Based on its success rate, ANU's predicted attrition is about 11.0%, slightly above its actual 9.78%. As noted above, success and attrition are closely linked by nature, so this relationship is expected and does not show cause. The Python notebook reproduces this result exactly.
+
+
+## Limitations
+
+- **Unweighted averages:** the Go8 average and the pivot table averages give every university equal weight regardless of size, so they differ from official weighted totals (e.g. the 2015 average across universities is 19.92%, while the national total is 18.42%).
+- **Small providers:** universities with few students (e.g. University of Divinity, Torrens University) show large year-to-year swings, so single years should not be over-read. Avondale has only two years of data and was excluded from the success-rate analysis.
+- **Single-university states:** the Northern Territory and Tasmania each have one university, and the ACT two, so state averages largely reflect individual institutions.
+- **Student mix:** universities differ widely in their share of international, part-time, online and mature-age students, which this analysis does not adjust for.
+- **COVID:** the 2020–22 cohorts were affected by disrupted international enrolments and online study, so trends over this period may not reflect normal conditions.
+- **Association, not cause:** all comparisons are descriptive. The success-rate relationship in particular is partly circular, as failing subjects and leaving are closely linked.
+- **2024:** the sector-wide fall in 2024 is a single year, so it is too early to tell whether it reflects a lasting change or a data or methodology effect.
+
+
+## Next steps
+
+- Explore further factors that are more independent of attrition, such as part-time, online and equity-group enrolment, using other sections of the Higher Education Statistics.
+- Weight averages by student numbers where enrolment data is available.
+- Learn SQL and reproduce the core queries (group averages, rankings) as practice.
+
+
+## Repository contents
+
+- `anu-attrition.xlsx`: the main Excel workbook (all sheets described in Method).
+- `analysis.ipynb`: Python check of the success-rate regression.
+- `data/raw/`: the original Department of Education file, unchanged.
+- `data-notes.md`: explanation of the attrition, retention and success measures, and why provider attrition (all students) was chosen.
+
+
+## AI use and learning
+
