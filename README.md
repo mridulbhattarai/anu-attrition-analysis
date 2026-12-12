@@ -21,11 +21,11 @@ The choice of focusing on first-year attrition for this analysis stemmed from th
 
 ## Data
 
-- **Source:** Department of Education, [Higher Education Statistics, Section 15 (2025 release)](https://www.education.gov.au/higher-education-statistics/resources/2025-section-15-attrition-success-and-retention).
+**Source:** Department of Education, [Higher Education Statistics, Section 15 (2025 release)](https://www.education.gov.au/higher-education-statistics/resources/2025-section-15-attrition-success-and-retention).
 
-- **Usage:** (1) Table 15.3, provider attrition data for all commencing bachelor's students, 2015–2024. (2) Table 15.9, success rate (proportion of subjects passed) for all commencing bachelor's students, 2016–2024, used to explore one possible factor associated with attrition. This is an example correlation only, far from a definitive explanation, and it does not show a causal relationship. Success and attrition are assumably closely linked, students who fail subjects are more likely to leave, so a strong correlation is expected. In normal or optimal circumstances, a range of other statistics (e.g. part-time and online enrolment, equity groups, student mix) would need to be reviewed before beginning to identify and address the most important drivers of attrition.
+**Usage:** (1) Table 15.3, provider attrition data for all commencing bachelor's students, 2015–2024. (2) Table 15.9, success rate (proportion of subjects passed) for all commencing bachelor's students, 2016–2024, used to explore one possible factor associated with attrition. This is an example correlation only, far from a definitive explanation, and it does not show a causal relationship. Success and attrition are assumably closely linked, students who fail subjects are more likely to leave, so a strong correlation is expected. In normal or optimal circumstances, a range of other statistics (e.g. part-time and online enrolment, equity groups, student mix) would need to be reviewed before beginning to identify and address the most important drivers of attrition.
 
-- **Reasoning for 15.3 being the main measure:** 
+**Reasoning for 15.3 being the main measure:** 
 
 Table 15.3 (provider attrition, all students) is used as the main measure because it is the most direct reflection of ANU's own perspective. A student who transfers to another university is still a student ANU has lost, and international students make up a substantial share of ANU's intake and revenue. Transfers may also indicate dissatisfaction with ANU relative to alternatives. Conversely, sector data only addresses domestic students.
 
@@ -100,5 +100,26 @@ See [data notes](data-notes.md) for the explanations of all nine metrics availab
 - `data-notes.md`: explanation of the attrition, retention and success measures, and why provider attrition (all students) was chosen.
 
 
-## AI use and learning
+## AI Use and Reliance
 
+This was a self-directed project over the university break, aimed at showing my interest in the work of Planning, Data and Analytics and building on the Excel and Python I learnt in STAT1008 and CS50P. In STAT1008 we practiced using pivot tables and data summary tools frequently, but not Power Query. CS50P was an introductory overview to python basics including File I/O, OOP basics, etc.
+
+**How I used AI:** I used Claude's Opus 5.5 Model on its low setting (made by Anthropic) throughout this project as a tutor and reviewer. It gave step-by-step guidance on tools I had not used before (Power Query and Python libraries), explained formulas and concepts when I asked, and checked my results.
+
+**What I did myself:**
+- All hands-on work in Excel: building the sheets, writing and adapting formulas, and creating the charts and heatmap.
+- The main analytical decisions: choosing Table 15.3 (provider attrition, all students) and the reasoning in the data notes; recognising why the average across universities differs from the official national total; calculating the Go8 standard deviation per university rather than from the averaged series; framing the success-rate analysis as exploratory rather than causal; and keeping the write-up clear about its limitations.
+- The Research question, Significance, Data notes and most of the Method, written from memory of what I did.
+- Spotting and treating data anomalies such as the Avondale zeros in the success-rate data. 
+
+
+**Where AI helped most (new to me):**
+- Power Query (unpivoting and cleaning steps), `INDEX`/`MATCH`, `COUNTIFS` ranking and spill formulas such as `UNIQUE`.
+- Setting up Python properly (a virtual environment and notebooks in VS Code), pandas (`groupby`, combining tables), the NumPy regression using the normal equations, and matplotlib.
+- Converting my wirtten drafts for this README file, which I had drafted continually throughout the project in a google doc, to markdown.
+
+**Honest gaps:**
+- The regression code in Python is still new to me. I had not learnt this as part of CS50 Python, so I followed guidance from Claude. I can explain what they do, but I do not yet fully understand them and I'd likely make errors when recreating the code. Studying this properly is my next learning goal, as part of a structured machine learning course (I plan to take COMP3242 asap).
+- I have not used SQL yet, but I am keen to learn it.
+
+**Checking the work:** all key figures were checked independently. Excel results against a separate calculation, and the Python notebook reproduces the Excel regression exactly. I can explain every Excel step and the reasoning behind each decision.
